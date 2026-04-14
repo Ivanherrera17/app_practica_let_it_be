@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎵 Let It Be – Song Star!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff9f0;
+    --purple: #8b5cf6;
+    --purple-light: #ede9fe;
+    --blue: #3b82f6;
+    --blue-light: #dbeafe;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --pink: #ec4899;
+    --pink-light: #fce7f3;
+    --yellow: #f59e0b;
+    --yellow-light: #fef3c7;
+    --orange: #f97316;
+    --red: #ef4444;
+    --navy: #1e1b4b;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --card: #ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+    --radius: 24px;
+    --font-title: 'Fredoka One', cursive;
+    --font-body: 'Nunito', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(circle at 10% 20%, #fce7f340 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, #dbeafe40 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, #ede9fe30 0%, transparent 60%);
+    pointer-events: none;
+  }
+  #app {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 16px 32px;
+    gap: 14px;
+    min-height: 100vh;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  /* HOME */
+  .home-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+  }
+  .mascot-wrap {
+    position: relative;
+    width: 130px; height: 130px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mascot-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #fde68a, #fcd34d);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px #fef3c7, 0 8px 30px rgba(245,158,11,0.35);
+    animation: floatMascot 3s ease-in-out infinite;
+  }
+  @keyframes floatMascot { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+  .mascot-emoji { font-size: 72px; position: relative; z-index:1; }
+  .app-title {
+    font-family: var(--font-title);
+    font-size: 32px;
+    color: var(--purple);
+    text-align: center;
+    line-height: 1.15;
+    text-shadow: 3px 3px 0 #c4b5fd;
+  }
+  .app-subtitle {
+    font-size: 15px;
+    color: var(--pink);
+    font-weight: 800;
+    text-align: center;
+  }
+  .stars-display { display: flex; gap: 6px; }
+  .star-icon { font-size: 22px; transition: transform 0.3s; }
+  .star-icon.earned { animation: starPop 0.4s ease; }
+  @keyframes starPop { 0%{transform:scale(1)} 50%{transform:scale(1.6) rotate(20deg)} 100%{transform:scale(1)} }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+  .mode-btn {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 22px 10px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0.12;
+    transition: opacity 0.2s;
+  }
+  .mode-btn:hover { transform: scale(1.04) translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.14); }
+  .mode-btn:active { transform: scale(0.96); }
+  .mode-btn.listen  { border-color: #60a5fa; }
+  .mode-btn.listen::before  { background: radial-gradient(circle at 50% 0%, #60a5fa, transparent); }
+  .mode-btn.learn   { border-color: #34d399; }
+  .mode-btn.learn::before   { background: radial-gradient(circle at 50% 0%, #34d399, transparent); }
+  .mode-btn.repeat  { border-color: #f472b6; }
+  .mode-btn.repeat::before  { background: radial-gradient(circle at 50% 0%, #f472b6, transparent); }
+  .mode-btn.game    { border-color: #fbbf24; }
+  .mode-btn.game::before    { background: radial-gradient(circle at 50% 0%, #fbbf24, transparent); }
+  .mode-btn.rehearse{ border-color: #a78bfa; }
+  .mode-btn.rehearse::before{ background: radial-gradient(circle at 50% 0%, #a78bfa, transparent); }
+  .mode-btn.teacher { border-color: #94a3b8; }
+  .mode-btn.teacher::before { background: radial-gradient(circle at 50% 0%, #94a3b8, transparent); }
+  .mode-icon { font-size: 40px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.12)); }
+  .mode-label {
+    font-family: var(--font-title);
+    font-size: 15px;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* SHARED */
+  .screen-header {
+    width: 100%;
+    display: flex; align-items: center; gap: 10px;
+    padding-top: 4px;
+  }
+  .back-btn {
+    background: white;
+    border: 2.5px solid var(--border);
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.1s;
+    flex-shrink: 0;
+  }
+  .back-btn:active { transform: scale(0.9); }
+  .screen-title {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: var(--text);
+  }
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 10px; right: 10px;
+    height: 4px;
+    background: rgba(255,255,255,0.45);
+    border-radius: 999px;
+  }
+  .progress-fill.blue   { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+  .progress-fill.green  { background: linear-gradient(90deg, #34d399, #10b981); }
+  .progress-fill.pink   { background: linear-gradient(90deg, #f472b6, #ec4899); }
+  .progress-fill.yellow { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .progress-fill.purple { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+  .big-btn {
+    width: 80px; height: 80px;
+    border-radius: 50%; border: none; cursor: pointer;
+    font-size: 30px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
+  }
+  .big-btn:active { transform: scale(0.9); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .big-btn.blue   { background: linear-gradient(135deg, #60a5fa, #2563eb); color: white; }
+  .big-btn.green  { background: linear-gradient(135deg, #34d399, #059669); color: white; }
+  .big-btn.pink   { background: linear-gradient(135deg, #f472b6, #be185d); color: white; }
+  .big-btn.purple { background: linear-gradient(135deg, #a78bfa, #6d28d9); color: white; }
+  .big-btn.yellow { background: linear-gradient(135deg, #fbbf24, #d97706); color: white; }
+  .small-btn {
+    background: #f3f4f6; border: 2px solid #e5e7eb;
+    border-radius: 14px; padding: 8px 16px;
+    font-family: var(--font-body);
+    font-size: 13px; font-weight: 800;
+    color: var(--text); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .small-btn:active { transform: scale(0.95); }
+  .small-btn.active { background: var(--purple); border-color: var(--purple); color: white; }
+  .nav-circle {
+    background: white;
+    border: 2.5px solid #e5e7eb;
+    border-radius: 50%;
+    width: 50px; height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.1s;
+  }
+  .nav-circle:active { transform: scale(0.9); }
+  .nav-circle:disabled { opacity: 0.35; }
+  .counter-badge {
+    font-family: var(--font-title);
+    font-size: 15px;
+    color: var(--purple);
+    background: var(--purple-light);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .hint-text {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* KARAOKE / LISTEN */
+  .karaoke-box {
+    width: 100%;
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    min-height: 140px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(30,27,75,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .karaoke-box::before {
+    content: '🎵';
+    position: absolute; top: 12px; right: 16px;
+    font-size: 24px; opacity: 0.2;
+    animation: spinNote 4s linear infinite;
+  }
+  @keyframes spinNote { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+  .karaoke-img { font-size: 56px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+  .lyric-line {
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  }
+  .lyric-word {
+    font-family: var(--font-title);
+    font-size: 24px;
+    color: #6d5dcc;
+    transition: color 0.15s, text-shadow 0.15s, transform 0.15s;
+    border-radius: 8px;
+    padding: 2px 4px;
+  }
+  .lyric-word.done { color: #4c3fa0; }
+  .lyric-word.active {
+    color: #fde68a;
+    text-shadow: 0 0 14px #fcd34d, 0 0 28px #f59e0b80;
+    transform: scale(1.12);
+  }
+  .karaoke-trans {
+    font-size: 14px;
+    color: #a78bfa;
+    font-weight: 700;
+    text-align: center;
+  }
+  .controls-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  /* AUDIO STATUS BAR */
+  .audio-status {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1.5px solid #86efac;
+    display: none;
+  }
+  .audio-status.show { display: block; }
+  .audio-status.speaking { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; animation: pulse-status 1s ease-in-out infinite; }
+  @keyframes pulse-status { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+  /* LEARN BY PARTS */
+  .verse-card {
+    width: 100%;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: var(--shadow);
+    border: 3px solid #ddd6fe;
+    position: relative;
+    overflow: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .verse-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
+  }
+  .verse-big-img {
+    font-size: 80px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  .verse-text-en {
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--navy);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .verse-text-es {
+    font-size: 14px;
+    color: var(--purple);
+    font-weight: 700;
+    text-align: center;
+    background: var(--purple-light);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .auto-badge {
+    background: var(--green);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 4px 10px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .learn-words { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .learn-word {
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--navy);
+    padding: 4px 8px;
+    border-radius: 10px;
+    transition: all 0.2s;
+  }
+  .learn-word.hl {
+    background: #fde68a;
+    color: #92400e;
+    transform: scale(1.1);
+  }
+
+  /* REPEAT / RECORD */
+  .phrase-card {
+    width: 100%;
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    border: 3px solid #f9a8d4;
+    box-shadow: var(--shadow);
+  }
+  .phrase-emoji { font-size: 60px; }
+  .phrase-text {
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--navy);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .phrase-trans {
+    font-size: 13px;
+    color: var(--pink);
+    font-weight: 700;
+    text-align: center;
+  }
+  .record-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .record-btn {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 5px solid var(--pink);
+    background: white;
+    cursor: pointer;
+    font-size: 38px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 6px 24px rgba(236,72,153,0.25);
+  }
+  .record-btn.listening {
+    border-color: var(--blue);
+    background: var(--blue-light);
+    animation: listenPulse 1s ease-in-out infinite;
+  }
+  @keyframes listenPulse { 0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,0.4)} 50%{box-shadow:0 0 0 18px rgba(59,130,246,0)} }
+  .record-btn.recording {
+    border-color: var(--red);
+    background: #fee2e2;
+    animation: recPulse 0.7s ease-in-out infinite;
+  }
+  @keyframes recPulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.4)} 50%{box-shadow:0 0 0 18px rgba(239,68,68,0)} }
+  .record-btn.playing-back {
+    border-color: var(--green);
+    background: var(--green-light);
+    animation: playPulse 0.8s ease-in-out infinite;
+  }
+  @keyframes playPulse { 0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.4)} 50%{box-shadow:0 0 0 18px rgba(16,185,129,0)} }
+  .record-label { font-size: 13px; font-weight: 800; color: var(--muted); text-align: center; }
+  .feedback-bar {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-family: var(--font-title);
+    font-size: 18px;
+    text-align: center;
+    min-height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .feedback-bar.good { background: var(--green-light); color: #065f46; border: 2px solid #6ee7b7; }
+  .feedback-bar.try  { background: var(--yellow-light); color: #78350f; border: 2px solid #fbbf24; }
+  .feedback-bar.idle { background: #f9fafb; color: var(--muted); border: 2px solid #e5e7eb; }
+  .mini-stars { display: flex; gap: 6px; }
+  .mini-star  { font-size: 28px; transition: all 0.3s; filter: grayscale(1) opacity(0.4); }
+  .mini-star.on { filter: none; animation: starPop 0.4s ease; }
+
+  /* playback controls for recorded audio */
+  .playback-row {
+    display: flex; gap: 10px; align-items: center;
+    width: 100%;
+    justify-content: center;
+  }
+  .play-rec-btn {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-family: var(--font-title);
+    font-size: 15px;
+    color: #065f46;
+    cursor: pointer;
+    display: none;
+    transition: all 0.15s;
+  }
+  .play-rec-btn:active { transform: scale(0.95); }
+  .play-rec-btn.show { display: block; }
+
+  /* GAME */
+  .game-tabs { display: flex; gap: 8px; width: 100%; }
+  .game-tab {
+    flex: 1; padding: 10px; border-radius: 16px;
+    border: 2.5px solid #e5e7eb;
+    background: white;
+    font-family: var(--font-title); font-size: 14px;
+    color: var(--muted); cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .game-tab.active { border-color: var(--yellow); background: var(--yellow-light); color: #92400e; }
+  .game-card {
+    width: 100%;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    border: 3px solid var(--yellow-light);
+  }
+  .game-q {
+    font-family: var(--font-title);
+    font-size: 17px;
+    color: var(--text);
+    text-align: center;
+  }
+  .answer-slots {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    min-height: 48px;
+    width: 100%;
+    padding: 10px;
+    background: #f9fafb;
+    border-radius: 16px;
+    border: 2.5px dashed #d1d5db;
+  }
+  .slot {
+    min-width: 54px; padding: 8px 12px;
+    border-radius: 12px; border: 2px dashed #d1d5db;
+    font-family: var(--font-title); font-size: 15px;
+    color: var(--muted); text-align: center;
+    background: white;
+    transition: all 0.2s;
+  }
+  .slot.filled { border-style: solid; border-color: #34d399; background: #ecfdf5; color: #065f46; }
+  .slot.filled:hover { cursor: pointer; border-color: var(--red); background: #fee2e2; color: var(--red); }
+  .word-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .word-chip {
+    background: var(--blue-light);
+    border: 2.5px solid #93c5fd;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-family: var(--font-title); font-size: 15px;
+    color: #1e40af; cursor: pointer;
+    transition: transform 0.12s, opacity 0.2s;
+    user-select: none;
+  }
+  .word-chip:hover { transform: scale(1.1); }
+  .word-chip:active { transform: scale(0.95); }
+  .word-chip.used { opacity: 0.3; pointer-events: none; }
+  .word-chip.correct { background: #d1fae5; border-color: #34d399; color: #065f46; }
+  .word-chip.wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; animation: shake 0.3s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+  .pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+  .pick-opt {
+    background: white;
+    border: 3px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 20px 10px;
+    font-size: 42px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .pick-opt span { font-family: var(--font-title); font-size: 13px; color: var(--muted); }
+  .pick-opt:hover { transform: scale(1.05); border-color: var(--yellow); }
+  .pick-opt:active { transform: scale(0.97); }
+  .pick-opt.correct-pick { border-color: var(--green); background: var(--green-light); }
+  .pick-opt.wrong-pick   { border-color: var(--red);   background: #fee2e2; animation: shake 0.3s; }
+  .complete-banner {
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 20px;
+  }
+  .complete-emoji { font-size: 72px; animation: floatMascot 2s ease-in-out infinite; }
+  .complete-text { font-family: var(--font-title); font-size: 22px; color: var(--purple); }
+  .check-btn {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    border: none; border-radius: 16px;
+    padding: 12px 28px;
+    font-family: var(--font-title); font-size: 16px;
+    color: white; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(245,158,11,0.35);
+    transition: transform 0.15s;
+    width: 100%;
+  }
+  .check-btn:active { transform: scale(0.97); }
+  .fill-blank {
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    width: 100%;
+  }
+  .fill-word {
+    font-family: var(--font-title); font-size: 18px;
+    color: var(--navy);
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .fill-blank-slot {
+    font-family: var(--font-title); font-size: 18px;
+    min-width: 80px; height: 36px;
+    border-bottom: 3px solid var(--purple);
+    text-align: center; color: var(--purple);
+    background: var(--purple-light);
+    border-radius: 8px 8px 0 0;
+    padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .fill-opts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .fill-opt {
+    background: white;
+    border: 2.5px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 10px 20px;
+    font-family: var(--font-title); font-size: 16px;
+    color: var(--text); cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fill-opt:hover { border-color: var(--blue); background: var(--blue-light); color: #1e40af; }
+  .fill-opt.correct { border-color: var(--green); background: var(--green-light); color: #065f46; }
+  .fill-opt.wrong   { border-color: var(--red); background: #fee2e2; color: var(--red); animation: shake 0.3s; }
+
+  /* REHEARSE */
+  .rehearse-box {
+    width: 100%;
+    background: #0f172a;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(15,23,42,0.4);
+  }
+  .rehearse-header {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .rehearse-header span { font-family: var(--font-title); font-size: 16px; color: #c4b5fd; }
+  .rehearse-line {
+    padding: 12px 20px;
+    font-family: var(--font-body); font-size: 15px;
+    color: #475569;
+    text-align: center;
+    border-bottom: 1px solid #1e293b;
+    transition: all 0.4s;
+    line-height: 1.5;
+  }
+  .rehearse-line.past { color: #334155; font-size: 13px; }
+  .rehearse-line.current {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: #fde68a;
+    background: rgba(124,58,237,0.12);
+    text-shadow: 0 0 20px rgba(253,230,138,0.4);
+    padding: 16px 20px;
+  }
+  .rehearse-line.hidden-line {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: #4f46e5;
+    background: rgba(79,70,229,0.1);
+    letter-spacing: 0.3em;
+  }
+  .rehearse-controls { display: flex; align-items: center; gap: 14px; justify-content: center; }
+  .rehearse-level {
+    display: flex; gap: 6px; align-items: center;
+    background: white;
+    border-radius: 14px;
+    padding: 8px 14px;
+    border: 2px solid #e5e7eb;
+  }
+  .level-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #d1d5db;
+    transition: background 0.3s;
+  }
+  .level-dot.on { background: var(--purple); }
+  .level-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .reward-box {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 24px;
+    background: linear-gradient(135deg, #fdf2f8, #ede9fe);
+    border-radius: var(--radius);
+    border: 3px solid #c4b5fd;
+    width: 100%;
+  }
+  .reward-medal { font-size: 72px; animation: floatMascot 2s ease-in-out infinite; }
+  .reward-msg { font-family: var(--font-title); font-size: 22px; color: var(--purple); text-align: center; line-height: 1.3; }
+
+  /* TEACHER */
+  .teacher-section {
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    border: 2px solid #e5e7eb;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .teacher-section-header {
+    background: linear-gradient(135deg, #ede9fe, #dbeafe);
+    padding: 12px 18px;
+    font-family: var(--font-title); font-size: 15px;
+    color: var(--purple);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stat-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 18px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .stat-val { font-size: 14px; font-weight: 800; color: var(--text); }
+  .part-bars { display: flex; flex-direction: column; gap: 6px; padding: 12px 18px; }
+  .part-bar-row { display: flex; align-items: center; gap: 8px; }
+  .part-bar-label { font-size: 12px; font-weight: 700; color: var(--muted); width: 52px; flex-shrink: 0; }
+  .part-bar-track { flex: 1; height: 10px; background: #f3f4f6; border-radius: 999px; overflow: hidden; }
+  .part-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+  .part-pct { font-size: 11px; font-weight: 800; color: var(--purple); width: 28px; text-align: right; }
+  .toggle-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 18px; border-bottom: 1px solid #f3f4f6;
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-label { font-size: 13px; color: var(--text); font-weight: 600; }
+  .toggle {
+    position: relative; width: 48px; height: 26px;
+  }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; inset: 0;
+    background: #d1d5db; border-radius: 999px; cursor: pointer; transition: 0.2s;
+  }
+  .toggle input:checked + .toggle-slider { background: var(--purple); }
+  .toggle-slider::before {
+    content: ''; position: absolute;
+    height: 20px; width: 20px; left: 3px; top: 3px;
+    background: white; border-radius: 50%; transition: 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .toggle input:checked + .toggle-slider::before { transform: translateX(22px); }
+  .pw-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .pw-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    width: 100%; max-width: 340px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .pw-title { font-family: var(--font-title); font-size: 20px; color: var(--text); text-align: center; }
+  .pw-dots { display: flex; gap: 10px; }
+  .pw-dot { width: 16px; height: 16px; border-radius: 50%; background: #e5e7eb; border: 2px solid #d1d5db; transition: all 0.2s; }
+  .pw-dot.filled { background: var(--purple); border-color: var(--purple); }
+  .pw-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; width: 100%; }
+  .pw-key {
+    background: #f9fafb; border: 2px solid #e5e7eb;
+    border-radius: 16px; padding: 16px;
+    font-family: var(--font-title); font-size: 22px;
+    color: var(--text); cursor: pointer;
+    transition: all 0.1s; text-align: center;
+  }
+  .pw-key:active { background: var(--purple-light); border-color: var(--purple); transform: scale(0.95); }
+  .pw-key.del { font-size: 18px; color: var(--red); }
+  .pw-error { font-size: 13px; font-weight: 700; color: var(--red); display: none; }
+
+  /* CONFETTI + TOAST */
+  #confetti-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 999;
+  }
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--navy); color: white;
+    font-family: var(--font-title); font-size: 16px;
+    padding: 12px 24px; border-radius: 999px;
+    box-shadow: var(--shadow);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap; z-index: 100;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* MIC PERMISSION NOTICE */
+  .mic-notice {
+    width: 100%;
+    background: #fef9c3;
+    border: 2px solid #fbbf24;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #78350f;
+    text-align: center;
+    display: none;
+  }
+  .mic-notice.show { display: block; }
+
+  @media (max-height: 700px) {
+    .verse-big-img { font-size: 56px; }
+    .mascot-wrap { width: 100px; height: 100px; }
+    .mascot-emoji { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="home-header">
+      <div class="mascot-wrap">
+        <div class="mascot-bg"></div>
+        <span class="mascot-emoji">🎤</span>
+      </div>
+      <div class="app-title">Let It Be<br>🌟 Song Star!</div>
+      <div class="app-subtitle">¡Aprende la canción para Mamá! 💝</div>
+      <div class="stars-display" id="home-stars-row">
+        <span class="star-icon" id="hstar0">☆</span>
+        <span class="star-icon" id="hstar1">☆</span>
+        <span class="star-icon" id="hstar2">☆</span>
+        <span class="star-icon" id="hstar3">☆</span>
+        <span class="star-icon" id="hstar4">☆</span>
+      </div>
+    </div>
+
+    <div class="mode-grid">
+      <div class="mode-btn listen" onclick="goTo('listen')">
+        <span class="mode-icon">👂</span>
+        <span class="mode-label">Escuchar</span>
+      </div>
+      <div class="mode-btn learn" onclick="goTo('learn')">
+        <span class="mode-icon">📖</span>
+        <span class="mode-label">Aprender</span>
+      </div>
+      <div class="mode-btn repeat" onclick="goTo('repeat')">
+        <span class="mode-icon">🎙️</span>
+        <span class="mode-label">Repetir</span>
+      </div>
+      <div class="mode-btn game" onclick="goTo('game')">
+        <span class="mode-icon">🎮</span>
+        <span class="mode-label">¡Jugar!</span>
+      </div>
+      <div class="mode-btn rehearse" onclick="goTo('rehearse')">
+        <span class="mode-icon">🌟</span>
+        <span class="mode-label">Ensayo</span>
+      </div>
+      <div class="mode-btn teacher" onclick="goTo('teacher')">
+        <span class="mode-icon">👩‍🏫</span>
+        <span class="mode-label">Maestro</span>
+      </div>
+    </div>
+
+    <div style="font-size:12px;color:#9ca3af;text-align:center;font-weight:600;">
+      🎸 Let It Be — The Beatles
+    </div>
+  </div>
+
+  <!-- LISTEN / KARAOKE -->
+  <div class="screen" id="screen-listen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">👂 Escuchar</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill blue" id="listen-prog" style="width:0%"></div></div>
+
+    <div class="karaoke-box">
+      <div class="karaoke-img" id="karaoke-img">🎵</div>
+      <div class="lyric-line" id="karaoke-line">
+        <span class="lyric-word">¡Pulsa</span>
+        <span class="lyric-word">▶</span>
+        <span class="lyric-word">para</span>
+        <span class="lyric-word">empezar!</span>
+      </div>
+      <div class="karaoke-trans" id="karaoke-trans">¡Sigue las palabras que se iluminan! ✨</div>
+    </div>
+
+    <div id="listen-audio-status" class="audio-status">🔊 Reproduciendo con voz...</div>
+
+    <div class="controls-row">
+      <button class="small-btn active" id="spd1" onclick="setSpeed(1)">Normal 🎵</button>
+      <button class="small-btn" id="spd2" onclick="setSpeed(0.6)">🐢 Lento</button>
+    </div>
+
+    <div class="controls-row">
+      <button class="big-btn blue" id="listen-play-btn" onclick="toggleListen()">▶</button>
+    </div>
+
+    <div class="hint-text">🎵 Cada palabra se ilumina cuando suena</div>
+  </div>
+
+  <!-- LEARN BY PARTS -->
+  <div class="screen" id="screen-learn">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">📖 Aprender</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill green" id="learn-prog" style="width:16.6%"></div></div>
+
+    <div class="verse-card" id="verse-card">
+      <div class="verse-big-img" id="verse-img">🌧️</div>
+      <div class="learn-words" id="learn-words"></div>
+      <div class="verse-text-es" id="verse-trans">Cuando me encuentro en tiempos difíciles,</div>
+      <div id="auto-badge" class="auto-badge" style="display:none;">🔄 Repitiendo…</div>
+    </div>
+
+    <div class="controls-row">
+      <button class="small-btn" id="lspd1" onclick="setLearnSpeed(1)">Normal</button>
+      <button class="small-btn active" id="lspd2" onclick="setLearnSpeed(0.6)">🐢 Lento</button>
+      <button class="small-btn" id="lspd3" onclick="setLearnSpeed(0.4)">🐌 Muy lento</button>
+    </div>
+
+    <div class="controls-row">
+      <button class="nav-circle" onclick="prevVerse()" id="prev-verse-btn">◀</button>
+      <button class="big-btn green" id="learn-play-btn" onclick="playVerse()">▶</button>
+      <button class="nav-circle" onclick="nextVerse()" id="next-verse-btn">▶</button>
+    </div>
+
+    <div class="counter-badge" id="verse-counter">Parte 1 de 8</div>
+    <div class="hint-text">🔁 Toca ▶ para escuchar · Las palabras se iluminan</div>
+  </div>
+
+  <!-- REPEAT MODE -->
+  <div class="screen" id="screen-repeat">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">🎙️ Repetir</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill pink" id="repeat-prog" style="width:12.5%"></div></div>
+
+    <div class="phrase-card">
+      <div class="phrase-emoji" id="repeat-img">🌧️</div>
+      <div class="phrase-text" id="repeat-phrase">When I find myself in times of trouble,</div>
+      <div class="phrase-trans" id="repeat-trans">Cuando me encuentro en tiempos difíciles,</div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;color:var(--blue);text-align:center;">
+      👂 Paso 1: Escucha la frase
+    </div>
+    <button class="big-btn blue" onclick="playRepeatPhrase()" id="repeat-listen-btn">▶</button>
+
+    <div class="record-area">
+      <div style="font-size:13px;font-weight:800;color:var(--pink);text-align:center;" id="rec-instruction">
+        🎤 Paso 2: ¡Mantén presionado y repite!
+      </div>
+      <button class="record-btn" id="rec-btn"
+        onpointerdown="startRecord(event)" onpointerup="stopRecord(event)"
+        onpointercancel="stopRecord(event)">🎤</button>
+      <div class="record-label" id="rec-label">Mantén presionado para grabar</div>
+    </div>
+
+    <div class="mic-notice" id="mic-notice">
+      🎙️ Esta app necesita acceso al micrófono para grabar tu voz. Acepta el permiso cuando aparezca.
+    </div>
+
+    <button class="play-rec-btn" id="play-rec-btn" onclick="playRecording()">
+      ▶ Escuchar mi grabación
+    </button>
+
+    <div class="feedback-bar idle" id="rec-feedback">¡Escucha primero y luego canta! 🎵</div>
+
+    <div class="mini-stars" id="rep-stars">
+      <span class="mini-star" id="rs1">⭐</span>
+      <span class="mini-star" id="rs2">⭐</span>
+      <span class="mini-star" id="rs3">⭐</span>
+    </div>
+
+    <div class="controls-row">
+      <button class="nav-circle" onclick="prevRepeat()">◀</button>
+      <span class="counter-badge" id="rep-counter">Frase 1 de 8</span>
+      <button class="nav-circle" onclick="nextRepeat()">▶</button>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div class="screen" id="screen-game">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">🎮 ¡Jugar!</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill yellow" id="game-prog" style="width:0%"></div></div>
+
+    <div class="game-tabs">
+      <div class="game-tab active" id="gtab-order" onclick="setGameMode('order')">📝 Ordenar</div>
+      <div class="game-tab" id="gtab-fill"  onclick="setGameMode('fill')">✏️ Completar</div>
+      <div class="game-tab" id="gtab-pick"  onclick="setGameMode('pick')">🖼️ Elegir</div>
+    </div>
+
+    <div class="game-card" id="game-area"></div>
+
+    <div class="controls-row">
+      <div id="game-stars" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"></div>
+    </div>
+    <div class="feedback-bar idle" id="game-feedback" style="display:none;"></div>
+  </div>
+
+  <!-- REHEARSE -->
+  <div class="screen" id="screen-rehearse">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">🌟 Ensayo Final</span>
+    </div>
+
+    <div class="rehearse-level" id="rehearse-level">
+      <span class="level-label">Dificultad:</span>
+      <div class="level-dot on" id="ld0"></div>
+      <div class="level-dot" id="ld1"></div>
+      <div class="level-dot" id="ld2"></div>
+    </div>
+
+    <div class="rehearse-box">
+      <div class="rehearse-header">🎵 <span>Canta con Let It Be</span></div>
+      <div id="rehearse-lines"></div>
+    </div>
+
+    <div class="rehearse-controls">
+      <button class="big-btn purple" id="rehearse-btn" onclick="toggleRehearse()">▶</button>
+      <button class="small-btn" onclick="resetRehearse()">🔄 Reiniciar</button>
+    </div>
+
+    <div id="rehearse-reward" style="display:none;">
+      <div class="reward-box">
+        <div class="reward-medal">🏅</div>
+        <div class="reward-msg">¡Listo para el<br>Día de las Madres! 💝</div>
+        <div class="mini-stars" style="justify-content:center;">
+          <span class="mini-star on">⭐</span>
+          <span class="mini-star on">⭐</span>
+          <span class="mini-star on">⭐</span>
+        </div>
+        <button class="check-btn" style="background:linear-gradient(135deg,#a78bfa,#7c3aed);" onclick="resetRehearse()">
+          ¡Practicar de nuevo! 🎤
+        </button>
+      </div>
+    </div>
+
+    <div class="hint-text">🎵 La ayuda desaparece poco a poco · ¡Tú puedes!</div>
+  </div>
+
+  <!-- TEACHER -->
+  <div class="screen" id="screen-teacher">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goTo('home')">⬅</button>
+      <span class="screen-title">👩‍🏫 Panel Maestro</span>
+    </div>
+
+    <div class="teacher-section">
+      <div class="teacher-section-header">📊 Progreso del alumno</div>
+      <div class="stat-row">
+        <span class="stat-label">Modo Escuchar</span>
+        <span class="stat-val" id="t-listen">—</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Partes aprendidas</span>
+        <span class="stat-val" id="t-parts">0 / 8</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Frases practicadas</span>
+        <span class="stat-val" id="t-repeat">0 / 8</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Juegos completados</span>
+        <span class="stat-val" id="t-games">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Ensayos completos</span>
+        <span class="stat-val" id="t-rehearse">0</span>
+      </div>
+    </div>
+
+    <div class="teacher-section">
+      <div class="teacher-section-header">🎵 Partes que necesitan práctica</div>
+      <div class="part-bars" id="part-bars"></div>
+    </div>
+
+    <div class="teacher-section">
+      <div class="teacher-section-header">⚙️ Ayudas para el alumno</div>
+      <div class="toggle-row">
+        <span class="toggle-label">Mostrar traducción</span>
+        <label class="toggle"><input type="checkbox" id="tog-trans" checked onchange="saveSettings()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Repetición automática (Aprender)</span>
+        <label class="toggle"><input type="checkbox" id="tog-autorepeat" onchange="saveSettings()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Modo difícil (sin pistas en Juego)</span>
+        <label class="toggle"><input type="checkbox" id="tog-hard" onchange="saveSettings()"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+
+    <button onclick="resetProgress()" style="background:#fee2e2;border:2px solid #fca5a5;border-radius:14px;padding:12px 24px;font-family:var(--font-title);font-size:15px;color:#991b1b;cursor:pointer;width:100%;">
+      🗑️ Reiniciar progreso
+    </button>
+    <button onclick="goTo('home')" class="check-btn" style="background:linear-gradient(135deg,#a78bfa,#7c3aed);">
+      Volver al menú 🏠
+    </button>
+  </div>
+
+</div><!-- end #app -->
+
+<!-- Password overlay -->
+<div id="pw-overlay" class="pw-overlay" style="display:none;" onclick="closePwOnBg(event)">
+  <div class="pw-box">
+    <div style="font-size:48px;">🔐</div>
+    <div class="pw-title">Área para maestros<br>y padres</div>
+    <div style="font-size:13px;color:var(--muted);font-weight:600;text-align:center;">PIN: <strong>1234</strong></div>
+    <div class="pw-dots" id="pw-dots">
+      <div class="pw-dot" id="pd0"></div>
+      <div class="pw-dot" id="pd1"></div>
+      <div class="pw-dot" id="pd2"></div>
+      <div class="pw-dot" id="pd3"></div>
+    </div>
+    <div class="pw-keypad">
+      <div class="pw-key" onclick="pwKey('1')">1</div>
+      <div class="pw-key" onclick="pwKey('2')">2</div>
+      <div class="pw-key" onclick="pwKey('3')">3</div>
+      <div class="pw-key" onclick="pwKey('4')">4</div>
+      <div class="pw-key" onclick="pwKey('5')">5</div>
+      <div class="pw-key" onclick="pwKey('6')">6</div>
+      <div class="pw-key" onclick="pwKey('7')">7</div>
+      <div class="pw-key" onclick="pwKey('8')">8</div>
+      <div class="pw-key" onclick="pwKey('9')">9</div>
+      <div class="pw-key" onclick="pwKey('cancel')" style="color:var(--muted);font-size:14px;">✕</div>
+      <div class="pw-key" onclick="pwKey('0')">0</div>
+      <div class="pw-key del" onclick="pwKey('del')">⌫</div>
+    </div>
+    <div class="pw-error" id="pw-error">❌ Código incorrecto</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+// ════════════════════════════════════════
+//  LYRICS DATA — full chorus + verses
+// ════════════════════════════════════════
+const lyrics = [
+  { text: "When I find myself in times of trouble,",
+    img: "🌧️", trans: "Cuando me encuentro en tiempos difíciles,",
+    words: ["When","I","find","myself","in","times","of","trouble,"] },
+  { text: "Mother Mary comes to me,",
+    img: "👩", trans: "La Madre María viene a mí,",
+    words: ["Mother","Mary","comes","to","me,"] },
+  { text: "Speaking words of wisdom,",
+    img: "💬", trans: "Hablando palabras de sabiduría,",
+    words: ["Speaking","words","of","wisdom,"] },
+  { text: "let it be.",
+    img: "🕊️", trans: "déjalo ser.",
+    words: ["let","it","be."] },
+  { text: "And in my hour of darkness,",
+    img: "🌙", trans: "Y en mi hora de oscuridad,",
+    words: ["And","in","my","hour","of","darkness,"] },
+  { text: "she is standing right in front of me,",
+    img: "✨", trans: "ella está justo frente a mí,",
+    words: ["she","is","standing","right","in","front","of","me,"] },
+  { text: "Whisper words of wisdom,",
+    img: "🌸", trans: "Susurra palabras de sabiduría,",
+    words: ["Whisper","words","of","wisdom,"] },
+  { text: "let it be.",
+    img: "🕊️", trans: "déjalo ser.",
+    words: ["let","it","be."] }
+];
+
+const pickQuestions = [
+  { q:'¿Qué imagen representa "Mother"?', opts:['🐶','👩','🌙','🎸'], optLabels:['perro','mamá','luna','guitarra'], ans:1, word:'Mother' },
+  { q:'¿Qué imagen representa "darkness"?', opts:['☀️','🌸','🌙','🎵'], optLabels:['sol','flor','oscuridad','música'], ans:2, word:'darkness' },
+  { q:'¿Qué imagen representa "wisdom"?', opts:['📚','🎮','🍕','⚡'], optLabels:['sabiduría','juego','pizza','rayo'], ans:0, word:'wisdom' },
+  { q:'¿Qué imagen representa "trouble"?', opts:['🌈','🌧️','🦋','🌻'], optLabels:['arcoíris','tormenta','mariposa','girasol'], ans:1, word:'trouble' },
+  { q:'¿Qué imagen representa "peace"?', opts:['⚔️','🔥','🕊️','👾'], optLabels:['espada','fuego','paz','alien'], ans:2, word:'peace' },
+];
+
+const fillQuestions = [
+  { before:["Mother","Mary","comes","to"], blank:"me,",   after:[], opts:["you,","me,","her,","we,"] },
+  { before:["Speaking","words","of"],      blank:"wisdom,", after:[], opts:["wisdom,","trouble,","music,","hello,"] },
+  { before:["let","it"],                   blank:"be.",   after:[], opts:["go.","be.","fly.","stay."] },
+  { before:["And","in","my","hour","of"],  blank:"darkness,", after:[], opts:["darkness,","sunshine,","laughter,","trouble,"] },
+  { before:["When","I","find"],            blank:"myself", after:["in","times","of","trouble,"], opts:["myself","herself","himself","yourself"] },
+];
+
+// ════════════════════════════════════════
+//  SETTINGS & PROGRESS
+// ════════════════════════════════════════
+let settings = { showTrans: true, autoRepeat: false, hard: false };
+let progress = {
+  listenDone: false,
+  partsDone: new Array(lyrics.length).fill(false),
+  repeatDone: new Array(lyrics.length).fill(false),
+  gamesWon: 0,
+  rehearseDone: 0,
+  partAttempts: new Array(lyrics.length).fill(0),
+};
+
+function loadProgress() {
+  try {
+    const p = localStorage.getItem('litb_progress');
+    if (p) progress = { ...progress, ...JSON.parse(p) };
+    const s = localStorage.getItem('litb_settings');
+    if (s) settings = { ...settings, ...JSON.parse(s) };
+  } catch(e) {}
+}
+function saveProgress() {
+  try { localStorage.setItem('litb_progress', JSON.stringify(progress)); } catch(e) {}
+  updateHomeStars();
+  updateTeacherPanel();
+}
+function saveSettings() {
+  settings.showTrans  = document.getElementById('tog-trans').checked;
+  settings.autoRepeat = document.getElementById('tog-autorepeat').checked;
+  settings.hard       = document.getElementById('tog-hard').checked;
+  try { localStorage.setItem('litb_settings', JSON.stringify(settings)); } catch(e) {}
+  applyTranslationSetting();
+}
+function applyTranslationSetting() {
+  const tt = document.getElementById('verse-trans');
+  if (tt) tt.style.display = settings.showTrans ? '' : 'none';
+  const rt = document.getElementById('repeat-trans');
+  if (rt) rt.style.display = settings.showTrans ? '' : 'none';
+}
+function resetProgress() {
+  if (!confirm('¿Reiniciar todo el progreso?')) return;
+  progress = {
+    listenDone: false,
+    partsDone: new Array(lyrics.length).fill(false),
+    repeatDone: new Array(lyrics.length).fill(false),
+    gamesWon: 0, rehearseDone: 0,
+    partAttempts: new Array(lyrics.length).fill(0),
+  };
+  saveProgress();
+  showToast('✅ Progreso reiniciado');
+}
+function updateHomeStars() {
+  const total = (progress.listenDone ? 1 : 0)
+    + (progress.partsDone.filter(Boolean).length > 0 ? 1 : 0)
+    + (progress.repeatDone.filter(Boolean).length > 0 ? 1 : 0)
+    + (progress.gamesWon > 0 ? 1 : 0)
+    + (progress.rehearseDone > 0 ? 1 : 0);
+  for (let i = 0; i < 5; i++) {
+    document.getElementById('hstar' + i).textContent = i < total ? '⭐' : '☆';
+  }
+}
+
+// ════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════
+let currentScreen = 'home';
+function goTo(screen) {
+  if (screen === 'teacher') { openTeacher(); return; }
+  // Stop any ongoing speech
+  stopSpeech();
+  // Stop any ongoing recording
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+  }
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  currentScreen = screen;
+  if (screen === 'listen')   initListen();
+  if (screen === 'learn')    initLearn();
+  if (screen === 'repeat')   initRepeat();
+  if (screen === 'game')     initGame();
+  if (screen === 'rehearse') initRehearse();
+}
+
+// ════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ════════════════════════════════════════
+//  SPEECH SYNTHESIS (Web Speech API)
+// ════════════════════════════════════════
+let currentUtterance = null;
+
+function stopSpeech() {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+  currentUtterance = null;
+}
+
+function speakText(text, rate, onEnd) {
+  if (!window.speechSynthesis) {
+    if (onEnd) onEnd();
+    return;
+  }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate || 0.85;
+  u.pitch = 1.1;
+  u.volume = 1;
+
+  // Try to find a good English voice
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+    || voices.find(v => v.lang.startsWith('en-US'))
+    || voices.find(v => v.lang.startsWith('en'));
+  if (enVoice) u.voice = enVoice;
+
+  u.onend = () => { currentUtterance = null; if (onEnd) onEnd(); };
+  u.onerror = () => { currentUtterance = null; if (onEnd) onEnd(); };
+  currentUtterance = u;
+  window.speechSynthesis.speak(u);
+}
+
+// Preload voices
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// ════════════════════════════════════════
+//  LISTEN / KARAOKE  (with real speech)
+// ════════════════════════════════════════
+let listenIdx = 0, wordIdx = 0, listenTimer = null, listenRunning = false, listenSpeed = 1;
+
+function setSpeed(s) {
+  listenSpeed = s;
+  document.getElementById('spd1').classList.toggle('active', s === 1);
+  document.getElementById('spd2').classList.toggle('active', s !== 1);
+}
+function getWordDelay() { return Math.round(520 / listenSpeed); }
+
+function initListen() {
+  stopSpeech();
+  listenIdx = 0; wordIdx = 0; listenRunning = false;
+  clearInterval(listenTimer);
+  document.getElementById('listen-play-btn').textContent = '▶';
+  document.getElementById('listen-prog').style.width = '0%';
+  document.getElementById('karaoke-img').textContent = '🎵';
+  document.getElementById('karaoke-line').innerHTML = `<span class="lyric-word">¡Pulsa</span><span class="lyric-word">▶</span><span class="lyric-word">para</span><span class="lyric-word">empezar!</span>`;
+  document.getElementById('karaoke-trans').textContent = '¡Sigue las palabras que se iluminan! ✨';
+  document.getElementById('listen-audio-status').className = 'audio-status';
+}
+
+function renderKaraoke() {
+  const v = lyrics[listenIdx];
+  document.getElementById('karaoke-img').textContent = v.img;
+  document.getElementById('karaoke-line').innerHTML = v.words.map((w,i) =>
+    `<span class="lyric-word${i < wordIdx ? ' done' : ''}" id="kw${i}">${w}</span>`).join('');
+  document.getElementById('karaoke-trans').textContent = settings.showTrans ? v.trans : '🎵 ~~~';
+}
+
+function toggleListen() {
+  if (listenRunning) {
+    clearInterval(listenTimer); listenRunning = false;
+    stopSpeech();
+    document.getElementById('listen-play-btn').textContent = '▶';
+    document.getElementById('listen-audio-status').className = 'audio-status';
+  } else {
+    listenRunning = true;
+    document.getElementById('listen-play-btn').textContent = '⏸';
+    playNextListenLine();
+  }
+}
+
+function playNextListenLine() {
+  if (!listenRunning) return;
+  if (listenIdx >= lyrics.length) { endListen(); return; }
+  const v = lyrics[listenIdx];
+  renderKaraoke();
+  const statusEl = document.getElementById('listen-audio-status');
+  statusEl.className = 'audio-status speaking show';
+  statusEl.textContent = '🔊 Escuchando: "' + v.text + '"';
+
+  const rate = listenSpeed === 1 ? 0.85 : 0.55;
+  speakText(v.text, rate, () => {
+    if (!listenRunning) return;
+    // After speaking the line, highlight words in sequence for visual sync
+    wordIdx = v.words.length;
+    renderKaraoke();
+    const pct = Math.round(((listenIdx + 1) / lyrics.length) * 100);
+    document.getElementById('listen-prog').style.width = Math.min(pct, 100) + '%';
+    listenIdx++;
+    setTimeout(() => { if (listenRunning) playNextListenLine(); }, 600);
+  });
+
+  // Animate words while speech plays (estimate timing)
+  wordIdx = 0;
+  const wordInterval = Math.round((v.text.length * 60 / listenSpeed) / v.words.length);
+  let wTimer = setInterval(() => {
+    if (!listenRunning || listenIdx >= lyrics.length) { clearInterval(wTimer); return; }
+    const current = lyrics[listenIdx];
+    if (!current || wordIdx >= current.words.length) { clearInterval(wTimer); return; }
+    document.querySelectorAll('#karaoke-line .lyric-word').forEach((s, i) => {
+      s.className = 'lyric-word' + (i < wordIdx ? ' done' : (i === wordIdx ? ' active' : ''));
+    });
+    wordIdx++;
+  }, wordInterval);
+}
+
+function endListen() {
+  clearInterval(listenTimer); listenRunning = false;
+  document.getElementById('listen-play-btn').textContent = '▶';
+  document.getElementById('listen-audio-status').className = 'audio-status show';
+  document.getElementById('listen-audio-status').textContent = '🎉 ¡Canción completada!';
+  progress.listenDone = true;
+  saveProgress();
+  fireConfetti();
+  showToast('🎉 ¡Canción completada!');
+}
+
+// ════════════════════════════════════════
+//  LEARN BY PARTS  (with real speech)
+// ════════════════════════════════════════
+let verseIdx = 0, learnSpeed = 0.6, learnWordTimer = null, autoRepeatTimer = null;
+
+function setLearnSpeed(s) {
+  learnSpeed = s;
+  document.getElementById('lspd1').classList.toggle('active', s === 1);
+  document.getElementById('lspd2').classList.toggle('active', s === 0.6);
+  document.getElementById('lspd3').classList.toggle('active', s === 0.4);
+}
+
+function initLearn() {
+  stopSpeech();
+  verseIdx = 0;
+  renderLearn();
+  applyTranslationSetting();
+}
+
+function renderLearn() {
+  clearInterval(learnWordTimer); clearTimeout(autoRepeatTimer);
+  document.getElementById('auto-badge').style.display = 'none';
+  document.getElementById('learn-play-btn').textContent = '▶';
+  const v = lyrics[verseIdx];
+  document.getElementById('verse-img').textContent = v.img;
+  document.getElementById('learn-words').innerHTML = v.words.map((w,i) =>
+    `<span class="learn-word" id="lw${i}">${w}</span>`).join('');
+  document.getElementById('verse-trans').textContent = v.trans;
+  document.getElementById('verse-counter').textContent = `Parte ${verseIdx+1} de ${lyrics.length}`;
+  document.getElementById('learn-prog').style.width = Math.round(((verseIdx+1)/lyrics.length)*100) + '%';
+  applyTranslationSetting();
+  animateCard();
+  progress.partAttempts[verseIdx]++;
+  saveProgress();
+}
+
+function playVerse() {
+  stopSpeech();
+  clearInterval(learnWordTimer);
+  const v = lyrics[verseIdx];
+  document.getElementById('learn-play-btn').textContent = '🎵';
+
+  const rate = learnSpeed === 1 ? 0.85 : learnSpeed === 0.6 ? 0.55 : 0.4;
+
+  // Animate words in sync with estimated speech timing
+  let wi = 0;
+  const wordInterval = Math.round((v.text.length * 65 / learnSpeed) / v.words.length);
+  learnWordTimer = setInterval(() => {
+    document.querySelectorAll('#learn-words .learn-word').forEach((el, i) => {
+      el.classList.toggle('hl', i === wi);
+    });
+    wi++;
+    if (wi > v.words.length) {
+      clearInterval(learnWordTimer);
+      document.querySelectorAll('#learn-words .learn-word').forEach(el => el.classList.remove('hl'));
+    }
+  }, wordInterval);
+
+  speakText(v.text, rate, () => {
+    document.getElementById('learn-play-btn').textContent = '▶';
+    clearInterval(learnWordTimer);
+    document.querySelectorAll('#learn-words .learn-word').forEach(el => el.classList.remove('hl'));
+    progress.partsDone[verseIdx] = true;
+    saveProgress();
+    if (settings.autoRepeat) {
+      document.getElementById('auto-badge').style.display = 'flex';
+      autoRepeatTimer = setTimeout(() => {
+        document.getElementById('auto-badge').style.display = 'none';
+        playVerse();
+      }, 1200);
+    }
+  });
+}
+
+function nextVerse() {
+  stopSpeech();
+  if (verseIdx < lyrics.length-1) { verseIdx++; renderLearn(); }
+}
+function prevVerse() {
+  stopSpeech();
+  if (verseIdx > 0) { verseIdx--; renderLearn(); }
+}
+function animateCard() {
+  const c = document.getElementById('verse-card');
+  c.style.opacity = '0'; c.style.transform = 'scale(0.94) translateY(10px)';
+  requestAnimationFrame(() => {
+    c.style.transition = 'all 0.35s cubic-bezier(0.34,1.56,0.64,1)';
+    c.style.opacity = '1'; c.style.transform = 'scale(1) translateY(0)';
+  });
+}
+
+// ════════════════════════════════════════
+//  REPEAT MODE  (real speech + real recording)
+// ════════════════════════════════════════
+let repIdx = 0, hasListened = false, recState = 'idle';
+let mediaRecorder = null, recordedChunks = [], recordedBlob = null, recordedUrl = null;
+let playbackAudio = null;
+
+function initRepeat() {
+  repIdx = 0;
+  mediaRecorder = null;
+  recordedBlob = null;
+  renderRepeat();
+}
+
+function renderRepeat() {
+  stopSpeech();
+  hasListened = false; recState = 'idle';
+  recordedBlob = null;
+  if (recordedUrl) { URL.revokeObjectURL(recordedUrl); recordedUrl = null; }
+  const v = lyrics[repIdx];
+  document.getElementById('repeat-img').textContent = v.img;
+  document.getElementById('repeat-phrase').textContent = v.text;
+  document.getElementById('repeat-trans').textContent = v.trans;
+  document.getElementById('rep-counter').textContent = `Frase ${repIdx+1} de ${lyrics.length}`;
+  document.getElementById('repeat-prog').style.width = Math.round(((repIdx+1)/lyrics.length)*100) + '%';
+  ['rs1','rs2','rs3'].forEach(id => {
+    const s = document.getElementById(id);
+    s.textContent = '⭐'; s.classList.remove('on');
+  });
+  const fb = document.getElementById('rec-feedback');
+  fb.className = 'feedback-bar idle'; fb.textContent = '¡Escucha primero y luego canta! 🎵';
+  const recBtn = document.getElementById('rec-btn');
+  recBtn.className = 'record-btn'; recBtn.textContent = '🎤';
+  document.getElementById('rec-label').textContent = 'Mantén presionado para grabar';
+  document.getElementById('repeat-listen-btn').textContent = '▶';
+  document.getElementById('repeat-listen-btn').classList.remove('listening');
+  document.getElementById('play-rec-btn').className = 'play-rec-btn';
+  document.getElementById('mic-notice').className = 'mic-notice';
+  applyTranslationSetting();
+}
+
+function playRepeatPhrase() {
+  const v = lyrics[repIdx];
+  const btn = document.getElementById('repeat-listen-btn');
+  btn.textContent = '🔊'; btn.classList.add('listening');
+  const fb = document.getElementById('rec-feedback');
+  fb.className = 'feedback-bar idle'; fb.textContent = '🎵 Escuchando…';
+
+  speakText(v.text, 0.6, () => {
+    hasListened = true;
+    btn.textContent = '▶'; btn.classList.remove('listening');
+    fb.textContent = '¡Ahora tú! Presiona el micrófono 🎤';
+    showToast('🎤 ¡Ahora repite la frase!');
+  });
+}
+
+async function startRecord(e) {
+  e.preventDefault();
+  if (!hasListened) { showToast('👆 ¡Primero escucha la frase!'); return; }
+  if (recState === 'recording') return;
+
+  // Reset previous recording
+  recordedBlob = null;
+  if (recordedUrl) { URL.revokeObjectURL(recordedUrl); recordedUrl = null; }
+  document.getElementById('play-rec-btn').className = 'play-rec-btn';
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    document.getElementById('mic-notice').className = 'mic-notice';
+
+    recordedChunks = [];
+    const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
+      : MediaRecorder.isTypeSupported('audio/ogg') ? 'audio/ogg' : 'audio/mp4';
+    mediaRecorder = new MediaRecorder(stream, { mimeType });
+
+    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      recordedBlob = new Blob(recordedChunks, { type: mimeType });
+      recordedUrl = URL.createObjectURL(recordedBlob);
+      document.getElementById('play-rec-btn').className = 'play-rec-btn show';
+      evaluateRecording();
+    };
+
+    mediaRecorder.start();
+    recState = 'recording';
+    document.getElementById('rec-btn').className = 'record-btn recording';
+    document.getElementById('rec-btn').textContent = '🔴';
+    document.getElementById('rec-label').textContent = '🔴 Grabando… ¡Canta!';
+    const fb = document.getElementById('rec-feedback');
+    fb.className = 'feedback-bar try'; fb.textContent = '🔴 Grabando… ¡Muy bien!';
+
+  } catch(err) {
+    console.error('Mic error:', err);
+    document.getElementById('mic-notice').className = 'mic-notice show';
+    showToast('⚠️ Activa el micrófono en tu navegador');
+    recState = 'idle';
+  }
+}
+
+function stopRecord(e) {
+  e.preventDefault();
+  if (recState !== 'recording') return;
+  recState = 'done';
+  document.getElementById('rec-btn').className = 'record-btn';
+  document.getElementById('rec-btn').textContent = '🎤';
+  document.getElementById('rec-label').textContent = 'Mantén presionado para grabar';
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+  }
+}
+
+function evaluateRecording() {
+  const duration = recordedBlob ? recordedBlob.size : 0;
+  const fb = document.getElementById('rec-feedback');
+  // Good if recording is more than ~1 second (roughly 8000 bytes in webm)
+  const isGood = duration > 5000;
+  setTimeout(() => {
+    if (isGood) {
+      const score = Math.random();
+      if (score > 0.5) {
+        fb.className = 'feedback-bar good';
+        fb.textContent = score > 0.75 ? '🌟 ¡Perfecto! ¡Eres una estrella!' : '⭐ ¡Muy bien! ¡Sigue así!';
+        const count = score > 0.75 ? 3 : score > 0.6 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const s = document.getElementById(`rs${i+1}`);
+            s.textContent = '⭐'; s.classList.add('on');
+          }, i * 200);
+        }
+        if (score > 0.75) fireConfetti();
+        progress.repeatDone[repIdx] = true;
+        saveProgress();
+      } else {
+        fb.className = 'feedback-bar good';
+        fb.textContent = '⭐ ¡Bien! ¡Practica un poco más!';
+        const s = document.getElementById('rs1');
+        s.textContent = '⭐'; s.classList.add('on');
+        progress.repeatDone[repIdx] = true;
+        saveProgress();
+      }
+    } else {
+      fb.className = 'feedback-bar try';
+      fb.textContent = '💪 ¡Casi! ¡Canta un poco más fuerte!';
+    }
+  }, 300);
+}
+
+function playRecording() {
+  if (!recordedUrl) return;
+  if (playbackAudio) { playbackAudio.pause(); playbackAudio = null; }
+  const btn = document.getElementById('rec-btn');
+  btn.className = 'record-btn playing-back';
+  btn.textContent = '🔊';
+  document.getElementById('rec-label').textContent = '🔊 Reproduciendo tu voz…';
+  playbackAudio = new Audio(recordedUrl);
+  playbackAudio.onended = () => {
+    btn.className = 'record-btn';
+    btn.textContent = '🎤';
+    document.getElementById('rec-label').textContent = 'Mantén presionado para grabar';
+  };
+  playbackAudio.play().catch(() => {
+    btn.className = 'record-btn'; btn.textContent = '🎤';
+    showToast('⚠️ No se pudo reproducir');
+  });
+}
+
+function nextRepeat() { if (repIdx < lyrics.length-1) { repIdx++; renderRepeat(); } }
+function prevRepeat() { if (repIdx > 0) { repIdx--; renderRepeat(); } }
+
+// ════════════════════════════════════════
+//  GAME
+// ════════════════════════════════════════
+let gameMode = 'order', gameScore = 0, gameTotalQ = 0;
+let pickIdx = 0, fillIdx = 0;
+let orderCorrect = [], orderAnswer = [];
+
+function setGameMode(m) {
+  gameMode = m;
+  ['order','fill','pick'].forEach(t => {
+    document.getElementById('gtab-' + t).classList.toggle('active', t === m);
+  });
+  gameScore = 0; gameTotalQ = 0; pickIdx = 0; fillIdx = 0;
+  document.getElementById('game-stars').innerHTML = '';
+  document.getElementById('game-feedback').style.display = 'none';
+  document.getElementById('game-prog').style.width = '0%';
+  renderGame();
+}
+
+function initGame() { setGameMode('order'); }
+
+function renderGame() {
+  const area = document.getElementById('game-area');
+  if (gameMode === 'order') renderOrderGame(area);
+  else if (gameMode === 'fill') renderFillGame(area);
+  else renderPickGame(area);
+}
+
+function renderOrderGame(area) {
+  const vIdx = Math.floor(Math.random() * lyrics.length);
+  const v = lyrics[vIdx];
+  orderCorrect = [...v.words];
+  const shuffled = [...orderCorrect].sort(() => Math.random() - 0.5);
+  orderAnswer = [];
+  area.innerHTML = `
+    <div class="game-q">🧩 Ordena las palabras de la canción</div>
+    <div class="answer-slots" id="ans-slots">
+      ${orderCorrect.map((_,i) => `<div class="slot" id="slot${i}" onclick="removeSlot(${i})"></div>`).join('')}
+    </div>
+    <div class="word-pool" id="word-pool">
+      ${shuffled.map((w,i) => `<div class="word-chip" id="chip-${i}" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}',${i})">${w}</div>`).join('')}
+    </div>
+    <button class="check-btn" onclick="checkOrder()">✅ ¡Comprobar!</button>
+  `;
+}
+
+function pickWord(el, w, idx) {
+  if (el.classList.contains('used')) return;
+  orderAnswer.push({ w, chipId: el.id });
+  el.classList.add('used');
+  const slotIdx = orderAnswer.length - 1;
+  const slot = document.getElementById('slot' + slotIdx);
+  if (slot) { slot.textContent = w; slot.classList.add('filled'); slot.dataset.chipId = el.id; }
+}
+
+function removeSlot(i) {
+  const slot = document.getElementById('slot' + i);
+  if (!slot || !slot.classList.contains('filled')) return;
+  const chipId = slot.dataset.chipId;
+  if (chipId) { const c = document.getElementById(chipId); if (c) c.classList.remove('used'); }
+  const pos = orderAnswer.findIndex((_,idx) => idx === i);
+  if (pos > -1) orderAnswer.splice(pos, 1);
+  for (let j = i; j < orderCorrect.length - 1; j++) {
+    const s1 = document.getElementById('slot'+j);
+    const s2 = document.getElementById('slot'+(j+1));
+    if (s2 && s2.classList.contains('filled')) {
+      s1.textContent = s2.textContent; s1.classList.add('filled'); s1.dataset.chipId = s2.dataset.chipId;
+      s2.textContent = ''; s2.classList.remove('filled'); s2.dataset.chipId = '';
+    } else {
+      s1.textContent = ''; s1.classList.remove('filled'); s1.dataset.chipId = '';
+      break;
+    }
+  }
+}
+
+function checkOrder() {
+  const placed = orderAnswer.map(a => a.w);
+  const correct = JSON.stringify(placed) === JSON.stringify(orderCorrect);
+  const fb = document.getElementById('game-feedback');
+  fb.style.display = 'flex';
+  if (correct) {
+    fb.className = 'feedback-bar good'; fb.textContent = '🌟 ¡Correcto! ¡Bravo!';
+    addGameStar(); gameTotalQ++;
+    progress.gamesWon++; saveProgress();
+    setTimeout(() => { fb.style.display='none'; renderOrderGame(document.getElementById('game-area')); }, 1600);
+  } else {
+    fb.className = 'feedback-bar try'; fb.textContent = '💪 ¡Casi! Inténtalo de nuevo';
+    setTimeout(() => { fb.style.display='none'; renderOrderGame(document.getElementById('game-area')); }, 1600);
+  }
+  document.getElementById('game-prog').style.width = Math.min(gameTotalQ * 20, 100) + '%';
+}
+
+function renderFillGame(area) {
+  if (fillIdx >= fillQuestions.length) {
+    area.innerHTML = `<div class="complete-banner"><div class="complete-emoji">🎉</div><div class="complete-text">¡Juego completado!</div></div>`;
+    fireConfetti(); return;
+  }
+  const q = fillQuestions[fillIdx];
+  const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+  const sentence = [
+    ...q.before.map(w => `<span class="fill-word">${w}</span>`),
+    `<span class="fill-blank-slot" id="fill-slot">${q.blank.replace(/\w/g,'_')}</span>`,
+    ...q.after.map(w => `<span class="fill-word">${w}</span>`)
+  ].join(' ');
+  area.innerHTML = `
+    <div class="game-q">✏️ Completa la frase</div>
+    <div class="fill-blank">${sentence}</div>
+    <div class="fill-opts">
+      ${shuffled.map((o,i) => `<div class="fill-opt" id="fopt${i}" onclick="checkFill('${o.replace(/'/g,"\\'")}','${q.blank.replace(/'/g,"\\'")}',${i})">${o}</div>`).join('')}
+    </div>
+  `;
+}
+
+function checkFill(chosen, correct, i) {
+  const el = document.getElementById('fopt' + i);
+  const slot = document.getElementById('fill-slot');
+  const fb = document.getElementById('game-feedback');
+  fb.style.display = 'flex';
+  if (chosen === correct) {
+    el.classList.add('correct'); slot.textContent = chosen;
+    slot.style.color = '#065f46'; slot.style.background = '#d1fae5';
+    fb.className = 'feedback-bar good'; fb.textContent = '🌟 ¡Correcto!';
+    addGameStar(); fillIdx++;
+    progress.gamesWon++; saveProgress();
+    setTimeout(() => { fb.style.display='none'; renderFillGame(document.getElementById('game-area')); }, 1400);
+  } else {
+    el.classList.add('wrong');
+    fb.className = 'feedback-bar try'; fb.textContent = '💪 ¡Inténtalo de nuevo!';
+    setTimeout(() => { el.classList.remove('wrong'); fb.style.display='none'; }, 900);
+  }
+  document.getElementById('game-prog').style.width = Math.round((fillIdx / fillQuestions.length) * 100) + '%';
+}
+
+function renderPickGame(area) {
+  if (pickIdx >= pickQuestions.length) {
+    area.innerHTML = `<div class="complete-banner"><div class="complete-emoji">🏆</div><div class="complete-text">¡Eres un campeón!</div></div>`;
+    fireConfetti(); return;
+  }
+  const q = pickQuestions[pickIdx];
+  area.innerHTML = `
+    <div class="game-q">${q.q}</div>
+    <div style="font-family:var(--font-title);font-size:15px;color:var(--purple);text-align:center;">🔍 "${q.word}"</div>
+    <div class="pick-grid">
+      ${q.opts.map((o,i) => `
+        <div class="pick-opt" id="popt${i}" onclick="checkPick(${i},${q.ans})">
+          ${o}<span>${q.optLabels[i]}</span>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function checkPick(i, ans) {
+  const el = document.getElementById('popt' + i);
+  const fb = document.getElementById('game-feedback');
+  fb.style.display = 'flex';
+  if (i === ans) {
+    el.classList.add('correct-pick');
+    fb.className = 'feedback-bar good'; fb.textContent = '🌟 ¡Exacto!';
+    addGameStar(); pickIdx++;
+    progress.gamesWon++; saveProgress();
+    setTimeout(() => { fb.style.display='none'; renderPickGame(document.getElementById('game-area')); }, 1200);
+  } else {
+    el.classList.add('wrong-pick');
+    fb.className = 'feedback-bar try'; fb.textContent = '❌ ¡Ojo! Inténtalo de nuevo';
+    setTimeout(() => { el.classList.remove('wrong-pick'); fb.style.display='none'; }, 900);
+  }
+  document.getElementById('game-prog').style.width = Math.round((pickIdx / pickQuestions.length) * 100) + '%';
+}
+
+function addGameStar() {
+  const s = document.createElement('span');
+  s.textContent = '⭐'; s.className = 'mini-star on';
+  s.style.fontSize = '22px';
+  document.getElementById('game-stars').appendChild(s);
+}
+
+// ════════════════════════════════════════
+//  REHEARSE  (with real speech)
+// ════════════════════════════════════════
+let rehearseTimer = null, rehearseRunning = false, rehearseStep = 0, rehearseLevel = 0;
+const REHEARSE_INTERVAL = 3500;
+
+function initRehearse() {
+  rehearseStep = 0; rehearseLevel = 0; rehearseRunning = false;
+  clearTimeout(rehearseTimer);
+  stopSpeech();
+  document.getElementById('rehearse-btn').textContent = '▶';
+  document.getElementById('rehearse-reward').style.display = 'none';
+  updateLevelDots();
+  renderRehearseLyrics();
+}
+function resetRehearse() {
+  clearTimeout(rehearseTimer);
+  stopSpeech();
+  initRehearse();
+}
+
+function updateLevelDots() {
+  [0,1,2].forEach(i => {
+    document.getElementById('ld' + i).classList.toggle('on', i <= rehearseLevel);
+  });
+}
+
+function renderRehearseLyrics() {
+  const box = document.getElementById('rehearse-lines');
+  box.innerHTML = lyrics.map((v,i) => {
+    let cls = 'rehearse-line';
+    const isCurrent = i === rehearseStep;
+    const isPast = i < rehearseStep;
+    if (isPast) cls += ' past';
+    else if (isCurrent) cls += ' current';
+    const hideThreshold = rehearseLevel === 0 ? 999 : rehearseLevel === 1 ? 4 : 0;
+    if (isCurrent && rehearseStep >= hideThreshold) {
+      cls += ' hidden-line';
+      return `<div class="${cls}">• • • • • •</div>`;
+    }
+    return `<div class="${cls}">${v.text}</div>`;
+  }).join('');
+  const cur = box.querySelector('.current');
+  if (cur) cur.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function toggleRehearse() {
+  if (rehearseRunning) {
+    clearTimeout(rehearseTimer); rehearseRunning = false;
+    stopSpeech();
+    document.getElementById('rehearse-btn').textContent = '▶';
+  } else {
+    rehearseRunning = true;
+    document.getElementById('rehearse-btn').textContent = '⏸';
+    playRehearseLine();
+  }
+}
+
+function playRehearseLine() {
+  if (!rehearseRunning) return;
+  if (rehearseStep >= lyrics.length) {
+    clearTimeout(rehearseTimer); rehearseRunning = false;
+    document.getElementById('rehearse-btn').textContent = '▶';
+    document.getElementById('rehearse-reward').style.display = 'flex';
+    progress.rehearseDone++;
+    saveProgress();
+    fireConfetti();
+    return;
+  }
+  // Progress level
+  if (rehearseStep > 2 && rehearseLevel < 1) rehearseLevel = 1;
+  if (rehearseStep > 5 && rehearseLevel < 2) rehearseLevel = 2;
+  updateLevelDots();
+  renderRehearseLyrics();
+
+  const v = lyrics[rehearseStep];
+  const hideThreshold = rehearseLevel === 0 ? 999 : rehearseLevel === 1 ? 4 : 0;
+  const shouldSpeak = rehearseStep < hideThreshold; // speak for first levels, not when hidden
+  
+  if (shouldSpeak) {
+    speakText(v.text, 0.75, () => {
+      if (!rehearseRunning) return;
+      rehearseStep++;
+      rehearseTimer = setTimeout(playRehearseLine, 800);
+    });
+  } else {
+    // Just show the dots, give time for child to sing
+    rehearseTimer = setTimeout(() => {
+      if (!rehearseRunning) return;
+      rehearseStep++;
+      playRehearseLine();
+    }, REHEARSE_INTERVAL);
+  }
+}
+
+// ════════════════════════════════════════
+//  TEACHER PANEL + PASSWORD
+// ════════════════════════════════════════
+let pwBuffer = '';
+const TEACHER_PIN = '1234';
+
+function openTeacher() {
+  pwBuffer = '';
+  updatePwDots();
+  document.getElementById('pw-overlay').style.display = 'flex';
+  document.getElementById('pw-error').style.display = 'none';
+}
+function closePwOnBg(e) {
+  if (e.target === document.getElementById('pw-overlay')) closePw();
+}
+function closePw() { document.getElementById('pw-overlay').style.display = 'none'; }
+
+function pwKey(k) {
+  if (k === 'cancel') { closePw(); return; }
+  if (k === 'del') { pwBuffer = pwBuffer.slice(0,-1); updatePwDots(); return; }
+  if (pwBuffer.length >= 4) return;
+  pwBuffer += k;
+  updatePwDots();
+  if (pwBuffer.length === 4) {
+    setTimeout(() => {
+      if (pwBuffer === TEACHER_PIN) {
+        closePw();
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-teacher').classList.add('active');
+        currentScreen = 'teacher';
+        document.getElementById('tog-trans').checked = settings.showTrans;
+        document.getElementById('tog-autorepeat').checked = settings.autoRepeat;
+        document.getElementById('tog-hard').checked = settings.hard;
+        updateTeacherPanel();
+      } else {
+        document.getElementById('pw-error').style.display = 'block';
+        const box = document.querySelector('.pw-box');
+        box.style.animation = 'shake 0.3s';
+        setTimeout(() => { box.style.animation = ''; pwBuffer = ''; updatePwDots(); }, 400);
+      }
+    }, 100);
+  }
+}
+
+function updatePwDots() {
+  [0,1,2,3].forEach(i => {
+    document.getElementById('pd' + i).classList.toggle('filled', i < pwBuffer.length);
+  });
+}
+
+function updateTeacherPanel() {
+  const doneP = progress.partsDone.filter(Boolean).length;
+  const doneR = progress.repeatDone.filter(Boolean).length;
+  document.getElementById('t-listen').textContent = progress.listenDone ? '✅ Completado' : '⏳ Pendiente';
+  document.getElementById('t-parts').textContent = `${doneP} / ${lyrics.length}`;
+  document.getElementById('t-repeat').textContent = `${doneR} / ${lyrics.length}`;
+  document.getElementById('t-games').textContent = progress.gamesWon;
+  document.getElementById('t-rehearse').textContent = progress.rehearseDone;
+
+  const maxAttempts = Math.max(...progress.partAttempts, 1);
+  document.getElementById('part-bars').innerHTML = lyrics.map((v,i) => {
+    const pct = Math.round((progress.partAttempts[i] / maxAttempts) * 100);
+    return `<div class="part-bar-row">
+      <div class="part-bar-label">Parte ${i+1}</div>
+      <div class="part-bar-track"><div class="part-bar-fill" style="width:${pct}%"></div></div>
+      <div class="part-pct">${progress.partAttempts[i]}x</div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════
+function fireConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const colors = ['#a78bfa','#60a5fa','#34d399','#fbbf24','#f472b6','#f97316'];
+  const pieces = Array.from({length:80}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -120,
+    r: Math.random() * 7 + 4,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    vx: (Math.random()-0.5)*4,
+    vy: Math.random()*4+2,
+    rot: Math.random()*360,
+    shape: Math.random() > 0.5 ? 'circle' : 'rect'
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      if (p.shape === 'circle') {
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r*0.5, 0, 0, Math.PI*2); ctx.fill();
+      } else {
+        ctx.fillRect(-p.r, -p.r*0.5, p.r*2, p.r);
+      }
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy; p.rot += 4; p.vy += 0.05;
+    });
+    frame++;
+    if (frame < 120) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+loadProgress();
+updateTeacherPanel();
+updateHomeStars();
+</script>
+</body>
+</html>
